@@ -1,0 +1,23 @@
+{% extends 'attendence/base.html' %}
+
+{% block content %}
+
+<h2>Student Details</h2>
+
+<div class="card p-4 shadow-sm">
+    <p><strong>Name:</strong> {{ student.name }}</p>
+    <p><strong>ID:</strong> {{ student.student_id }}</p>
+    <p>
+        <strong>Status:</strong>
+        {% if student.is_present %}
+            <span class="badge bg-success">Present</span>
+        {% else %}
+            <span class="badge bg-danger">Absent</span>
+        {% endif %}
+    </p>
+    <p><strong>Date:</strong> {{ student.date }}</p>
+
+    <a href="{% url 'student_list' %}" class="btn btn-primary">Back</a>
+</div>
+
+{% endblock %}
